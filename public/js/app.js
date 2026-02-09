@@ -283,7 +283,16 @@ async function loadSubscriptions() {
   el.innerHTML = subscriptions.map(plan => {
     const price = isAnnual ? plan.annualPrice : plan.monthlyPrice;
     const period = isAnnual ? 'year' : 'month';
-    
+
+    // compute savings compared to monthly * 12
+    const yearlyFromMonthly = plan.monthlyPrice * 12;
+    const savingCents = Math.max(0, yearlyFromMonthly - (plan.annualPrice || yearlyFromMonthly));
+    const savingPercent = yearlyFromMonthly > 0 ? Math.round((savingCents / yearlyFromMonthly) * 100) : 0;
+
+    const savingsHTML = isAnnual
+      ? `<div class="plan-savings">You save ${formatPrice(savingCents)} (${savingPercent}%)</div>`
+      : `<div class="plan-savings--hint">Billed monthly — save ${savingPercent}% if billed annually</div>`;
+
     return `
       <div class="subscription-card ${plan.highlighted ? 'highlighted' : ''}">
         ${plan.highlighted ? '<div class="popular-badge">MOST POPULAR</div>' : ''}
@@ -294,6 +303,7 @@ async function loadSubscriptions() {
           <span class="price-amount">${formatPrice(price)}</span>
           <span class="price-period">/${period}</span>
         </div>
+        ${savingsHTML}
         <ul class="plan-features">
           ${plan.features.map(f => `<li>✓ ${f}</li>`).join('')}
         </ul>

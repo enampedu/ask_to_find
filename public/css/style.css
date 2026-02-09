@@ -282,13 +282,16 @@ footer{padding:28px;text-align:center;color:var(--muted);border-top:1px solid #e
 .subscription-container{padding:80px 20px;background:#ffffff;border-top:1px solid #e5e7eb;border-bottom:1px solid #e5e7eb}
 
 .subscription-toggle{text-align:center;margin-bottom:48px}
-.toggle-label{display:inline-flex;align-items:center;gap:12px;cursor:pointer;user-select:none}
-.toggle-label input[type="checkbox"]{display:none}
-.toggle-text{font-size:1rem;color:var(--muted);font-weight:600;transition:color 0.2s ease}
-.toggle-label input[type="checkbox"]:checked + .toggle-text{color:var(--accent)}
+.billing-switch{display:inline-flex;align-items:center;gap:12px;cursor:pointer;user-select:none}
+.billing-switch input[type="checkbox"]{display:none}
+.billing-label{font-size:0.95rem;color:var(--muted);font-weight:700}
+.billing-switch .switch-slider{width:56px;height:28px;background:#e5e7eb;border-radius:999px;position:relative;display:inline-block;vertical-align:middle}
+.billing-switch .switch-slider::after{content:'';width:22px;height:22px;background:#fff;border-radius:50%;position:absolute;left:4px;top:3px;box-shadow:0 2px 6px rgba(0,0,0,0.08);transition:all 0.25s ease}
+.billing-switch input[type="checkbox"]:checked + .switch-slider{background:linear-gradient(135deg,var(--accent),var(--accent-2))}
+.billing-switch input[type="checkbox"]:checked + .switch-slider::after{transform:translateX(28px)}
 
-.toggle-label input[type="checkbox"]::before{content:'';display:inline-block;width:48px;height:24px;background:#e5e7eb;border-radius:12px;transition:background 0.3s ease;position:relative}
-.toggle-label input[type="checkbox"]:checked::before{background:var(--accent)}
+.plan-savings{font-size:0.9rem;color:var(--accent);font-weight:700;margin-top:6px}
+.plan-savings--hint{font-size:0.9rem;color:var(--muted);font-weight:600;margin-top:6px}
 
 .subscriptions-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:32px;max-width:1200px;margin:0 auto}
 

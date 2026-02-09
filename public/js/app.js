@@ -66,17 +66,11 @@ async function loadPosts() {
         <h3>${p.title}</h3>
         <div class="meta"><span class="author">${p.author}</span><span class="sep">•</span><span class="readtime">${p.readTime} min read</span></div>
         <p class="muted">${p.excerpt}</p>
-        <a href="#" data-id="${p.id}" class="read">Read More</a>
+        <a href="/post.html?id=${p.id}" class="read">Read More</a>
       </div>
     </article>
   `).join('');
-  document.querySelectorAll('a.read').forEach(a => a.addEventListener('click', e => {
-    e.preventDefault();
-    const id = e.target.getAttribute('data-id');
-    const posts = window.__posts || [];
-    const p = posts.find(x => x.id === id);
-    if (p) alert(p.title + "\n\nBy " + p.author + " — " + p.date + "\n\n" + p.content);
-  }));
+  
 }
 
 // Cart persistence in localStorage
@@ -867,6 +861,8 @@ document.addEventListener('DOMContentLoaded', async () => {
   loadSubscriptions();
   initSubscriptionForm();
   initBillingToggle();
+  // If we're on the single post page, render the post and sidebar offers
+  loadPostPage();
   
   // Manage subscription page
   loadActiveSubscriptions();
@@ -877,3 +873,62 @@ document.addEventListener('DOMContentLoaded', async () => {
   loadBillingHistory();
   initModalHandlers();
 });
+
+// Load a single post page and render sidebar packages/subscriptions
+async function loadPostPage() {
+  const root = document.getElementById('post-root');
+  if (!root) return;
+
+  const params = new URLSearchParams(window.location.search);
+  const id = params.get('id');
+
+  const posts = await api('/posts');
+  const post = posts.find(p => p.id === id);
+  if (!post) {
+    root.innerHTML = '<p>Post not found.</p>';
+    return;
+  }
+
+  root.innerHTML = `
+    <article class="post-article">
+      <h1>${post.title}</h1>
+      <div class="post-meta">By ${post.author} • ${post.date}</div>
+      <div class="post-body">${post.content}</div>
+    </article>
+  `;
+
+  const sidebar = document.getElementById('post-sidebar');
+  if (!sidebar) return;
+
+  const products = await api('/products');
+  const subscriptions = await api('/subscriptions');
+
+  sidebar.innerHTML = `
+    <div class="sidebar-section">
+      <h4>Recommended Packages</h4>
+      ${products.slice(0,3).map(p => `
+        <div class="offer-card">
+          <div class="offer-title">${p.title}</div>
+          <div class="offer-price">${formatPrice(p.price)}</div>
+          <a href="/shop.html" class="btn">View</a>
+        </div>
+      `).join('')}
+    </div>
+
+    <div class="sidebar-section">
+      <h4>Subscription Plans</h4>
+      ${subscriptions.slice(0,3).map(s => `
+        <div class="offer-card">
+          <div class="offer-title">${s.name}</div>
+          <div class="offer-price">${formatPrice(s.monthlyPrice)} / mo</div>
+          <a href="/subscription.html" class="btn primary">Subscribe</a>
+        </div>
+      `).join('')}
+    </div>
+
+    <div class="sidebar-section">
+      <h4>How this helps</h4>
+      <p class="muted">Combine insights from this article with a tailored package and ongoing subscription to accelerate results.</p>
+    </div>
+  `;
+}

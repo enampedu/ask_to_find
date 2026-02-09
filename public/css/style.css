@@ -402,6 +402,26 @@ footer{padding:28px;text-align:center;color:var(--muted);border-top:1px solid #e
 
 .subscription-success .btn{margin-top:16px;margin-left:auto;margin-right:auto}
 
+/* Single post layout */
+.post-container{max-width:1200px;margin:40px auto;display:grid;grid-template-columns:1fr 340px;gap:32px;padding:0 20px}
+.post-content{background:#fff;padding:28px;border-radius:12px;border:1px solid #e5e7eb}
+.post-article h1{font-size:2rem;margin:0 0 12px}
+.post-meta{color:var(--muted);margin-bottom:18px}
+.post-body{color:#374151;line-height:1.8;font-size:1rem}
+
+.post-sidebar{position:relative}
+.sidebar-section{background:#f8fafc;border:1px solid #e5e7eb;padding:18px;border-radius:12px;margin-bottom:18px}
+.sidebar-section h4{margin:0 0 12px;font-size:1rem;color:#1f2937}
+.offer-card{display:flex;flex-direction:column;gap:8px;padding:12px;border-radius:10px;background:#fff;border:1px solid #e5e7eb;margin-bottom:10px}
+.offer-title{font-weight:700;color:#1f2937}
+.offer-price{color:var(--accent);font-weight:800}
+.sidebar-section .btn{width:100%;padding:8px 10px;margin-top:8px}
+
+@media (max-width:960px){
+	.post-container{grid-template-columns:1fr;}
+	.post-sidebar{order:2}
+}
+
 /* Subscription Features */
 .subscription-features{padding:80px 20px;background:linear-gradient(135deg,#f8fafc 0%, #f0f4f8 100%);}
 

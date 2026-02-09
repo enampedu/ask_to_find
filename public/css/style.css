@@ -307,7 +307,7 @@ footer{padding:28px;text-align:center;color:var(--muted);border-top:1px solid #e
 
 .subscription-card.highlighted:hover{transform:scale(1.05) translateY(-8px);box-shadow:0 32px 64px rgba(91,33,182,0.2)}
 
-.popular-badge{position:absolute;top:-12px;left:20px;background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#fff;padding:6px 16px;border-radius:20px;font-size:0.75rem;font-weight:700;letter-spacing:1px}
+.popular-badge{position:absolute;top:-12px;left:20px;background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#fff;padding:6px 16px;border-radius:20px;font-size:0.75rem;font-weight:700;letter-spacing:1px;z-index:5}
 
 .plan-icon{font-size:3.5rem;margin-bottom:16px;display:block}
 
@@ -491,7 +491,7 @@ footer{padding:28px;text-align:center;color:var(--muted);border-top:1px solid #e
 
 .subscription-preview-card:hover::before{opacity:1}
 
-.subscription-preview-card.featured{border-color:var(--accent);box-shadow:0 24px 48px rgba(91,33,182,0.15);transform:scale(1.02)}
+.subscription-preview-card.featured{border-color:var(--accent);box-shadow:0 24px 48px rgba(91,33,182,0.15);transform:scale(1.02);overflow:visible}
 
 .subscription-preview-card.featured:hover{transform:scale(1.02) translateY(-10px);box-shadow:0 32px 64px rgba(91,33,182,0.2)}
 

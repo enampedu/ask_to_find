@@ -1,0 +1,136 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Subscriptions - Consultancy</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/style.css" />
+  </head>
+  <body>
+    <header>
+      <h1>Consultancy Services</h1>
+      <nav>
+        <a href="/">Home</a>
+        <a href="/blog.html">Blog</a>
+        <a href="/shop.html">Packages</a>
+        <a href="/subscription.html">Subscriptions</a>
+        <a href="/account.html">Account</a>
+        <a href="/cart.html">Cart</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="subscription-hero">
+        <div class="subscription-hero-content">
+          <h2>Continuous Professional Support</h2>
+          <p>Subscribe to ongoing consultancy services with flexible plans designed for sustainable growth</p>
+        </div>
+      </section>
+
+      <section class="subscription-container">
+        <div class="subscription-toggle">
+          <label class="toggle-label">
+            <input type="checkbox" id="billing-toggle" />
+            <span class="toggle-text">Save 20% with Annual Billing</span>
+          </label>
+        </div>
+
+        <div id="subscriptions" class="subscriptions-grid"></div>
+      </section>
+
+      <section class="subscription-features">
+        <div class="features-content">
+          <h2>Why Subscribe?</h2>
+          <div class="features-list">
+            <div class="feature-item">
+              <span class="feature-number">01</span>
+              <h3>Continuous Support</h3>
+              <p>Dedicated access to our expert consultants whenever you need guidance and support.</p>
+            </div>
+            <div class="feature-item">
+              <span class="feature-number">02</span>
+              <h3>Priority Service</h3>
+              <p>Get priority scheduling and faster response times to your consultancy requests.</p>
+            </div>
+            <div class="feature-item">
+              <span class="feature-number">03</span>
+              <h3>Cost Efficiency</h3>
+              <p>Save significantly with subscription pricing compared to one-off service purchases.</p>
+            </div>
+            <div class="feature-item">
+              <span class="feature-number">04</span>
+              <h3>Flexible Management</h3>
+              <p>Easily manage, pause, or upgrade your subscription anytime without penalties.</p>
+            </div>
+            <div class="feature-item">
+              <span class="feature-number">05</span>
+              <h3>Exclusive Resources</h3>
+              <p>Access exclusive training materials, reports, and industry insights.</p>
+            </div>
+            <div class="feature-item">
+              <span class="feature-number">06</span>
+              <h3>Quarterly Reviews</h3>
+              <p>Quarterly business reviews and strategic planning sessions included.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div id="subscription-modal" class="modal hidden">
+        <div class="modal-content">
+          <button class="modal-close">&times;</button>
+          <h2>Subscribe to <span id="modal-plan-name"></span></h2>
+          <div class="modal-body">
+            <div class="modal-left">
+              <div class="plan-details" id="modal-plan-details"></div>
+            </div>
+            <div class="modal-right">
+              <form id="subscription-form" class="subscription-form">
+                <h3>Your Details</h3>
+                <input type="text" name="fullname" placeholder="Full Name" required>
+                <input type="email" name="email" placeholder="Email Address" required>
+                <input type="text" name="company" placeholder="Company Name" required>
+                <input type="tel" name="phone" placeholder="Phone Number" required>
+                
+                <h3>Billing Information</h3>
+                <input type="text" name="cardname" placeholder="Card Name" required>
+                <input type="text" name="cardnumber" placeholder="Card Number (XXXX XXXX XXXX XXXX)" required>
+                <div class="card-row">
+                  <input type="text" name="cardexpiry" placeholder="MM/YY" required>
+                  <input type="text" name="cardcvc" placeholder="CVC" required>
+                </div>
+                
+                <div class="terms-checkbox">
+                  <input type="checkbox" id="terms" required>
+                  <label for="terms">I agree to the subscription terms and auto-renewal policy</label>
+                </div>
+                
+                <button type="submit" class="btn primary subscription-btn">Confirm Subscription</button>
+                <p class="security-note">🔒 Your payment is secure and encrypted</p>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="subscription-success" class="subscription-success hidden">
+        <div class="success-content">
+          <div class="success-icon">✓</div>
+          <h2>Subscription Confirmed!</h2>
+          <p id="success-message"></p>
+          <div class="success-details" id="success-details"></div>
+          <a href="/" class="btn primary">Return to Home</a>
+        </div>
+      </div>
+
+      <div id="toast" class="toast"></div>
+    </main>
+
+    <footer>
+      <p>© Consultancy Services</p>
+    </footer>
+
+    <script src="/js/app.js"></script>
+  </body>
+</html>

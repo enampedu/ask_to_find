@@ -1,0 +1,107 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Manage Subscription - Consultancy</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/style.css" />
+  </head>
+  <body>
+    <header>
+      <h1>Consultancy Services</h1>
+      <nav>
+        <a href="/">Home</a>
+        <a href="/blog.html">Blog</a>
+        <a href="/shop.html">Packages</a>
+        <a href="/subscription.html">Subscriptions</a>
+        <a href="/cart.html">Cart</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="manage-section">
+        <div class="manage-header">
+          <h2>Subscription Management</h2>
+          <p>View, manage, and upgrade your subscription plans</p>
+        </div>
+
+        <div class="manage-container">
+          <div class="subscriptions-tab">
+            <h3>Your Active Subscriptions</h3>
+            <div id="active-subscriptions" class="active-subscriptions-list"></div>
+          </div>
+
+          <div class="upgrade-tab">
+            <h3>Upgrade or Change Plan</h3>
+            <p class="tab-description">Upgrade to a higher tier to unlock more features and benefits</p>
+            <div id="upgrade-plans" class="upgrade-plans-grid"></div>
+          </div>
+
+          <div class="billing-tab">
+            <h3>Billing History</h3>
+            <div id="billing-history" class="billing-history-list"></div>
+          </div>
+
+          <div class="payment-tab">
+            <h3>Payment Method</h3>
+            <div id="payment-methods" class="payment-methods-list"></div>
+            <button id="add-payment-btn" class="btn primary">Add Payment Method</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Upgrade Modal -->
+      <div id="upgrade-modal" class="modal hidden">
+        <div class="modal-content small">
+          <button class="modal-close">&times;</button>
+          <h2>Upgrade Your Subscription</h2>
+          <div class="upgrade-modal-body">
+            <div class="current-plan-info" id="current-plan-info"></div>
+            <div class="upgrade-new-plan-info" id="upgrade-new-plan-info"></div>
+            <button id="confirm-upgrade-btn" class="btn primary full-width">Confirm Upgrade</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pause/Cancel Modal -->
+      <div id="pause-cancel-modal" class="modal hidden">
+        <div class="modal-content small">
+          <button class="modal-close">&times;</button>
+          <h2>Manage Subscription</h2>
+          <div class="pause-cancel-body">
+            <p>What would you like to do?</p>
+            <div class="action-buttons">
+              <button id="pause-btn" class="btn secondary">Pause Subscription</button>
+              <button id="skip-billing-btn" class="btn secondary">Skip Next Billing</button>
+              <button id="cancel-btn" class="btn danger">Cancel Subscription</button>
+            </div>
+            <p class="info-text">You can always reactivate your subscription later</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Confirmation Modal -->
+      <div id="confirmation-modal" class="modal hidden">
+        <div class="modal-content small">
+          <h2 id="confirmation-title">Confirm Action</h2>
+          <div class="confirmation-body">
+            <p id="confirmation-message"></p>
+            <div class="confirmation-buttons">
+              <button id="cancel-modal-btn" class="btn secondary">Cancel</button>
+              <button id="confirm-modal-btn" class="btn primary">Confirm</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="toast" class="toast"></div>
+    </main>
+
+    <footer>
+      <p>© Consultancy Services</p>
+    </footer>
+
+    <script src="/js/app.js"></script>
+  </body>
+</html>

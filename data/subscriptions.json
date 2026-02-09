@@ -1,0 +1,57 @@
+[
+  {
+    "id": "starter-monthly",
+    "name": "Starter",
+    "description": "Perfect for small teams just starting out",
+    "icon": "🚀",
+    "monthlyPrice": 49900,
+    "annualPrice": 479136,
+    "features": [
+      "4 hours of consultancy per month",
+      "Email support (2-day response)",
+      "Monthly check-ins",
+      "Access to resource library",
+      "1 strategic planning session/quarter"
+    ],
+    "highlighted": false,
+    "billingPeriod": "month"
+  },
+  {
+    "id": "professional-monthly",
+    "name": "Professional",
+    "description": "Most popular for growing businesses",
+    "icon": "⭐",
+    "monthlyPrice": 99900,
+    "annualPrice": 959136,
+    "features": [
+      "12 hours of consultancy per month",
+      "Priority email & phone support (24-hour response)",
+      "Bi-weekly check-ins",
+      "Full resource library access",
+      "4 strategic planning sessions/year",
+      "Monthly performance reports"
+    ],
+    "highlighted": true,
+    "billingPeriod": "month"
+  },
+  {
+    "id": "enterprise-monthly",
+    "name": "Enterprise",
+    "description": "Complete solution for large organizations",
+    "icon": "👑",
+    "monthlyPrice": 199900,
+    "annualPrice": 1919136,
+    "features": [
+      "Unlimited consultancy hours",
+      "Dedicated account manager",
+      "24/7 priority support",
+      "Weekly strategy sessions",
+      "Custom training programs",
+      "Real-time analytics dashboard",
+      "Quarterly business reviews",
+      "Industry trend reports"
+    ],
+    "highlighted": false,
+    "billingPeriod": "month"
+  }
+]

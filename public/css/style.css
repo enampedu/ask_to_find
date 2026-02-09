@@ -1,0 +1,65 @@
+
+:root{
+	--bg:#0f1724;
+	--card:#0b1220;
+	--muted:#9aa4b2;
+	--accent:#4f46e5;
+	--accent-2:#06b6d4;
+	--surface:#071027;
+	--glass: rgba(255,255,255,0.04);
+	--radius:14px;
+}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{font-family:Inter,system-ui,Segoe UI,Roboto,Helvetica,Arial; margin:0; background:linear-gradient(180deg,#071024 0%, #07102a 60%); color:#e6eef8; -webkit-font-smoothing:antialiased}
+
+header{display:flex;align-items:center;justify-content:space-between;padding:20px 36px;background:linear-gradient(90deg,rgba(255,255,255,0.02),transparent)}
+header h1{margin:0;font-weight:700;letter-spacing:-0.5px}
+nav a{color:var(--muted);text-decoration:none;margin-left:18px;font-weight:600}
+nav a:hover{color:#fff}
+
+.hero{padding:64px 20px;display:flex;align-items:center;justify-content:center}
+.hero-inner{max-width:1100px;text-align:center}
+.hero h2{font-size:2.2rem;margin:0 0 12px;color:#fff}
+.hero p{color:var(--muted);font-size:1.05rem;margin:0 0 20px}
+.hero-ctas{display:flex;gap:12px;justify-content:center}
+.btn{display:inline-block;padding:12px 18px;border-radius:10px;text-decoration:none;font-weight:700}
+.btn.primary{background:linear-gradient(90deg,var(--accent),var(--accent-2));color:#fff;box-shadow:0 6px 24px rgba(79,70,229,0.18)}
+.btn:not(.primary){background:transparent;border:1px solid rgba(255,255,255,0.06);color:var(--muted)}
+
+.services{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;padding:28px 20px;max-width:1100px;margin:12px auto}
+.service-card{background:linear-gradient(180deg,var(--glass),transparent);padding:18px;border-radius:12px;border:1px solid rgba(255,255,255,0.04)}
+.service-card h3{margin:0 0 8px;color:#fff}
+.service-card p{margin:0;color:var(--muted)}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;padding:20px}
+.card{background:linear-gradient(180deg,#041226, #061430);padding:16px;border-radius:12px;border:1px solid rgba(255,255,255,0.03)}
+.card h4{margin:0 0 8px}
+.price{font-weight:800;color:var(--accent-2);margin-top:8px}
+.muted{color:var(--muted)}
+
+footer{padding:28px;text-align:center;color:var(--muted)}
+
+@media (max-width:640px){
+	.hero h2{font-size:1.6rem}
+	header{padding:14px}
+}
+
+/* Blog post card styles */
+.posts-grid{max-width:1100px;margin:18px auto 60px;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px;padding:6px}
+.post-card{transition:transform .28s ease, box-shadow .28s ease;overflow:hidden}
+.post-card:hover{transform:translateY(-6px);box-shadow:0 16px 40px rgba(5,7,20,0.6)}
+.post-card h3{margin:0 0 8px;color:#fff}
+.post-card .meta{font-size:0.9rem;color:var(--muted);display:flex;gap:8px;align-items:center;margin-bottom:8px}
+.post-card .meta .author{font-weight:600;color:#fff}
+.post-card .meta .sep{color:rgba(255,255,255,0.06);margin:0 6px}
+.post-card p{margin:0 0 12px}
+.post-card .read{display:inline-block;padding:8px 12px;border-radius:8px;background:linear-gradient(90deg,var(--accent),var(--accent-2));color:#fff;text-decoration:none;font-weight:700}
+
+/* featured image inside card */
+.post-card .featured img{width:100%;height:160px;object-fit:cover;display:block}
+.post-card .content{padding:14px}
+.post-card .featured{background:#071224}
+
+

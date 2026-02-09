@@ -1,0 +1,32 @@
+[
+  {
+    "id": "accounting-starter",
+    "title": "Accounting Starter",
+    "description": "Monthly bookkeeping setup and 2-hour consultation.",
+    "price": 120000
+  },
+  {
+    "id": "auditing-complete",
+    "title": "Auditing - Complete",
+    "description": "Full internal audit package with findings report.",
+    "price": 500000
+  },
+  {
+    "id": "inventory-solution",
+    "title": "Inventory Management",
+    "description": "Inventory system setup, process optimisation, and training.",
+    "price": 300000
+  },
+  {
+    "id": "public-speaking",
+    "title": "Public Speaking Workshop",
+    "description": "Half-day workshop to boost presentation skills.",
+    "price": 80000
+  },
+  {
+    "id": "hr-training",
+    "title": "HR Training Program",
+    "description": "Custom HR training modules for managers and teams.",
+    "price": 200000
+  }
+]
